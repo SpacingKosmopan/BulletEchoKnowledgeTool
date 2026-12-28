@@ -14,19 +14,20 @@ async function getAllArticles() {
 
   const query = `
     query MyQuery {
-        articles {
-            id
-            markdownContent
-            articleTitle
-            author
-            slug
-            thumbnail {
-              url
-            }
-            shortDescription
-            updatedAt
-          }
+      articles(orderBy: createdAt_DESC) {
+        id
+        markdownContent
+        articleTitle
+        author
+        slug
+        thumbnail {
+          url
         }
+        shortDescription
+        updatedAt
+        createdAt
+      }
+    }
   `;
 
   try {
